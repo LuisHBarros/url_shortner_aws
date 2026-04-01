@@ -1,0 +1,8 @@
+.agents/
+.claude/
+.cursor/
+.windsurf/
+target/
+*.class
+*.jar
+*.war
