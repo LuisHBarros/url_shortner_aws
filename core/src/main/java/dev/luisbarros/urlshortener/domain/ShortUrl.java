@@ -12,6 +12,7 @@ public class ShortUrl {
     private String originalUrl;
     private String createdAt;
     private long clickCount;
+    private String userId;
 
     public ShortUrl() {
     }
@@ -19,6 +20,14 @@ public class ShortUrl {
     public ShortUrl(String code, String originalUrl) {
         this.code = code;
         this.originalUrl = originalUrl;
+        this.createdAt = Instant.now().toString();
+        this.clickCount = 0;
+    }
+
+    public ShortUrl(String code, String originalUrl, String userId) {
+        this.code = code;
+        this.originalUrl = originalUrl;
+        this.userId = userId;
         this.createdAt = Instant.now().toString();
         this.clickCount = 0;
     }
@@ -56,8 +65,16 @@ public class ShortUrl {
         this.clickCount = clickCount;
     }
 
+    public String getUserId() {
+        return userId;
+    }
+
+    public void setUserId(String userId) {
+        this.userId = userId;
+    }
+
     @Override
     public String toString() {
-        return "ShortUrl{code='" + code + "', originalUrl='" + originalUrl + "', createdAt='" + createdAt + "', clickCount=" + clickCount + "}";
+        return "ShortUrl{code='" + code + "', originalUrl='" + originalUrl + "', userId='" + userId + "', createdAt='" + createdAt + "', clickCount=" + clickCount + "}";
     }
 }
