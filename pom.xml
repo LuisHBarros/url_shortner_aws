@@ -18,6 +18,7 @@
         <module>lambda-shorten</module>
         <module>lambda-redirect</module>
         <module>lambda-stats</module>
+        <module>lambda-authorizer</module>
     </modules>
 
     <properties>
