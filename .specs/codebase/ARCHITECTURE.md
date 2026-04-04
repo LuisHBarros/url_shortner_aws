@@ -3,22 +3,23 @@
 ## Overview
 
 ```
-Client → CloudFront → API Gateway → Lambda (shorten | redirect | stats)
-                                         ↓
-                                    DynamoDB (ShortUrls table)
-                                         ↓ (fase 3)
-                                      S3 (click logs)
+Client → CloudFront → API Gateway → [Lambda Authorizer] → Lambda (shorten | redirect | stats)
+                                          ↓                           ↓
+                                     DynamoDB (ShortUrls table)
+                                          ↓ (fase 3)
+                                       S3 (click logs)
 ```
 
 ## Fluxo: POST /shorten
 
 ```
-1. Client  POST /shorten {"url": "https://long.example.com"}
-2. API GW  → ShortenHandler.handleRequest(event, ctx)
-3. Handler valida URL
-4. Base62Encoder.encode(random 7 chars) → "aB3xZ9q"
-5. ShortUrlRepository.save(ShortUrl)    → DynamoDB PutItem
-6. Handler retorna {"shortCode": "aB3xZ9q", "shortUrl": "https://s.io/aB3xZ9q"}
+1. Client  POST /shorten {"url": "https://long.example.com"} + Authorization: Bearer <token>
+2. API GW  → CognitoAuthorizer (valida JWT, extrai userId do claim 'sub')
+3. API GW  → ShortenHandler.handleRequest(event, ctx) com userId no contexto
+4. Handler valida URL
+5. Base62Encoder.encode(userId + url) → "aB3xZ9q"
+6. ShortUrlRepository.save(ShortUrl)    → DynamoDB PutItem (incluindo userId)
+7. Handler retorna {"shortCode": "aB3xZ9q", "shortUrl": "https://s.io/aB3xZ9q"}
 ```
 
 ## Fluxo: GET /{code}
@@ -43,6 +44,8 @@ url-shortener/          (parent — packaging=pom)
 │   └── depende de core
 ├── lambda-redirect/    (packaging=jar — uber-jar via shade)
 │   └── depende de core
+├── lambda-authorizer/  (packaging=jar — uber-jar via shade)
+│   └── valida JWT Cognito
 └── lambda-stats/       (packaging=jar — uber-jar via shade) [fase 3]
     └── depende de core
 ```
@@ -57,11 +60,19 @@ url-shortener/          (parent — packaging=pom)
 | `originalUrl` | String | URL original |
 | `createdAt` | String (ISO-8601) | Timestamp de criação |
 | `clickCount` | Number | Contador de cliques |
+| `userId` | String | Cognito User ID (sub) - opcional |
+
+**Global Secondary Index:**
+- **Nome:** `user-urls-index`
+- **PK:** `userId`
+- **SK:** `createdAt`
+- **Uso:** Listar URLs de um usuário específico
 
 **Padrão de acesso:**
 - `GetItem(code)` — redirect (hot path, < 1ms)
-- `PutItem(code, url, createdAt)` — shorten
+- `PutItem(code, url, createdAt, userId)` — shorten
 - `UpdateItem(code, clickCount++)` — registro de clique
+- `Query(userId)` via GSI — listar URLs por usuário
 
 ## Princípios de Design
 

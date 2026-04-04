@@ -16,6 +16,10 @@
 - [ ] GitHub Actions: build + terraform apply
 - [ ] Testes de integração contra DynamoDB Local (Camada 2)
 - [ ] SnapStart habilitado nas Lambdas
+- [ ] AWS Cognito User Pool setup
+- [ ] Lambda Authorizer module
+- [ ] user_id field in ShortUrl
+- [ ] GSI user-urls-index (manual console)
 
 ## Milestone 3 — Stats Lambda
 **Foco:** Agregação de cliques via S3
@@ -42,3 +46,5 @@
 | F-05 | CI/CD GitHub Actions | M2 | Medium |
 | F-06 | GET /stats/{code} | M3 | Medium |
 | F-07 | PowerTools integration | M4 | Low |
+| F-08 | AWS Cognito integration | M2 | High |
+| F-09 | GET /user/urls (list user URLs) | M3 | Medium |

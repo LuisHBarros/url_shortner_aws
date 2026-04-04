@@ -12,6 +12,11 @@
 | D-04 | JUnit 5 + Mockito para testes de Camada 1 | Zero dependência de infra; roda em milissegundos | 2025-04 |
 | D-05 | Maven multi-módulo com parent pom | Gerenciamento centralizado de versões e deps | 2025-04 |
 | D-06 | Jackson para serialização JSON nas Lambdas | Compatível com aws-lambda-java-events | 2025-04 |
+| D-07 | Lambda Authorizer para Cognito JWT | Full control para rate limiting e contexto customizado | 2026-04 |
+| D-08 | Redirect endpoint sem autenticação | Mantém comportamento atual, acesso público | 2026-04 |
+| D-09 | userId field nullable em ShortUrl | Suporta URLs anônimas existentes e futuras | 2026-04 |
+| D-10 | GSI user-urls-index para queries por usuário | Permite listar URLs de usuário específico | 2026-04 |
+| D-11 | GET /user/urls deferred para lambda-stats | Funcionalidade listagem posterior, código pronto | 2026-04 |
 
 ## Blockers
 
